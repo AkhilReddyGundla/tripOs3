@@ -3,24 +3,30 @@ import Header from './components/Header';
 import ExperienceModeCards from './components/ExperienceModeCards';
 import TripInputForm from './components/TripInputForm';
 import ErrorState from './components/ErrorState';
+import LoadingSkeleton from './components/LoadingSkeleton';
+import ItineraryTimeline from './components/ItineraryTimeline';
+import { planTrip, replanTrip } from './api/tripApi';
 
 function App() {
   const [healthStatus, setHealthStatus] = useState({ loading: true, data: null, error: null });
   
   // Phase 2 State
-  const [selectedMode, setSelectedMode] = useState('');
+  const [selectedMode, setSelectedMode] = useState('budget');
   const [formData, setFormData] = useState({
     destination: '',
-    days: '',
-    budget: '',
+    days: 3,
+    budget: 5000,
     startTime: '',
     travellerType: 'solo',
     interests: [],
     constraints: []
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isReplanning, setIsReplanning] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
   const [validationError, setValidationError] = useState('');
+  const [itinerary, setItinerary] = useState(null);
+  const [replanDiff, setReplanDiff] = useState(null);
 
   useEffect(() => {
     const fetchHealth = async () => {
@@ -39,7 +45,7 @@ function App() {
     fetchHealth();
   }, []);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setValidationError('');
     
@@ -55,72 +61,111 @@ function App() {
 
     setIsSubmitting(true);
 
-    // Simulate basic processing delay before showing preview
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const payload = { ...formData, experienceMode: selectedMode };
+      const response = await planTrip(payload);
+      setItinerary(response);
       setShowPreview(true);
-    }, 800);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      setValidationError(err.message);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
     setShowPreview(false);
+    setItinerary(null);
+    setReplanDiff(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleReplan = async (eventType) => {
+    setIsReplanning(true);
+    setValidationError('');
+    try {
+      const payload = {
+        existingItinerary: itinerary,
+        eventType,
+        completedPlaces: [], // For demo purposes
+        currentTime: '10:00'
+      };
+      const response = await replanTrip(payload);
+      
+      setItinerary(response.updatedItinerary);
+      setReplanDiff(response);
+    } catch (err) {
+      setValidationError(err.message);
+    } finally {
+      setIsReplanning(false);
+    }
   };
 
   return (
-    <div className="min-h-screen bg-travel-cream font-sans text-gray-800">
+    <div className="min-h-screen bg-travel-cream selection:bg-travel-teal selection:text-white">
+      {/* Decorative background elements */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute -top-24 -left-24 w-96 h-96 bg-travel-teal/5 rounded-full blur-3xl"></div>
+        <div className="absolute top-1/2 -right-24 w-80 h-80 bg-travel-coral/5 rounded-full blur-3xl"></div>
+        <div className="absolute -bottom-24 left-1/4 w-64 h-64 bg-travel-sky/10 rounded-full blur-3xl"></div>
+      </div>
+
       <Header healthStatus={healthStatus} />
 
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {!showPreview ? (
-          <>
-            <div className="mb-8 text-center md:text-left">
-              <h2 className="text-4xl font-extrabold text-travel-teal mb-3">Plan Your Next Adventure</h2>
-              <p className="text-lg text-gray-600">Tell us what you love, and we'll craft the perfect itinerary.</p>
+      <main className="relative max-w-6xl mx-auto px-6 py-12">
+        {isSubmitting ? (
+          <div className="animate-fade-in">
+            <LoadingSkeleton />
+          </div>
+        ) : !showPreview ? (
+          <div className="animate-fade-in">
+            <div className="mb-12 text-center">
+              <span className="inline-block px-4 py-1.5 bg-travel-teal/10 text-travel-teal text-[10px] font-black uppercase tracking-[0.25em] rounded-full mb-4">
+                Explore the Unexplored
+              </span>
+              <h2 className="text-5xl md:text-6xl font-black text-gray-900 tracking-tighter mb-4">
+                Where to <span className="text-travel-teal">Discover</span> Next?
+              </h2>
+              <p className="text-lg text-gray-500 font-medium max-w-2xl mx-auto">
+                TripOS combines real-world discovery with Gemini AI to craft the perfect itinerary tailored to your vibe.
+              </p>
             </div>
 
             <ErrorState message={validationError} />
 
-            <ExperienceModeCards 
-              selectedMode={selectedMode} 
-              onSelectMode={setSelectedMode} 
-            />
+            <div className="space-y-16">
+              <ExperienceModeCards 
+                selectedMode={selectedMode} 
+                onSelectMode={setSelectedMode} 
+              />
 
-            <TripInputForm 
-              formData={formData} 
-              setFormData={setFormData} 
-              onSubmit={handleSubmit}
-              isSubmitting={isSubmitting}
-            />
-          </>
+              <TripInputForm 
+                formData={formData} 
+                setFormData={setFormData} 
+                onSubmit={handleSubmit}
+                isSubmitting={isSubmitting}
+              />
+            </div>
+          </div>
         ) : (
-          <div className="bg-white p-8 rounded-2xl shadow-sm border border-travel-sky/30">
-            <div className="flex justify-between items-start mb-6">
-              <div>
-                <h2 className="text-3xl font-bold text-travel-teal">Trip Preferences Captured</h2>
-                <p className="text-gray-500 mt-1">This is a JSON preview of your local state.</p>
-              </div>
-              <button 
-                onClick={handleReset}
-                className="bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-2 px-4 rounded-lg transition-colors"
-              >
-                Edit Details
-              </button>
-            </div>
-
-            <div className="bg-gray-900 rounded-xl p-6 overflow-x-auto">
-              <pre className="text-green-400 text-sm font-mono">
-{JSON.stringify({ selectedMode, ...formData }, null, 2)}
-              </pre>
-            </div>
-            
-            <div className="mt-8 p-4 bg-yellow-50 rounded-lg border border-yellow-200">
-              <p className="text-yellow-800 font-medium">
-                <span role="img" aria-label="info">ℹ️</span> Backend planning API integration is scheduled for Phase 3!
-              </p>
-            </div>
+          <div className="animate-fade-in">
+            <ItineraryTimeline 
+              itinerary={itinerary} 
+              onReset={handleReset} 
+              onReplan={handleReplan}
+              isReplanning={isReplanning}
+              replanDiff={replanDiff}
+            />
           </div>
         )}
       </main>
+
+      <footer className="py-12 border-t border-gray-100/50 text-center relative">
+        <p className="text-[10px] text-gray-400 font-bold uppercase tracking-[0.3em]">
+          Powered by Gemini AI & Google Maps Platform
+        </p>
+      </footer>
     </div>
   );
 }

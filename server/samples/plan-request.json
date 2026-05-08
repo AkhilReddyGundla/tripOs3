@@ -1,0 +1,10 @@
+{
+  "destination": "Hyderabad",
+  "days": 2,
+  "budget": 8000,
+  "startTime": "10:00",
+  "travellerType": "family",
+  "interests": ["food", "history", "culture"],
+  "constraints": ["vegetarian", "low walking", "indoor preferred"],
+  "experienceMode": "Rain-Proof Plan"
+}

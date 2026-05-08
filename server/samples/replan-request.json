@@ -1,0 +1,9 @@
+{
+  "existingItinerary": {
+    "tripSummary": { "destination": "Hyderabad" },
+    "days": []
+  },
+  "eventType": "RAIN_MODE",
+  "completedPlaces": [],
+  "currentTime": "13:00"
+}

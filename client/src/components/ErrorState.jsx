@@ -3,6 +3,8 @@ import React from 'react';
 export default function ErrorState({ message, onRetry }) {
   if (!message) return null;
 
+  const messages = Array.isArray(message) ? message : [message];
+
   return (
     <div className="bg-red-50 border-l-4 border-red-500 p-4 rounded-md my-4" role="alert">
       <div className="flex items-center">
@@ -14,7 +16,9 @@ export default function ErrorState({ message, onRetry }) {
         <div className="ml-3">
           <h3 className="text-sm font-medium text-red-800">There was an error</h3>
           <div className="mt-2 text-sm text-red-700">
-            <p>{message}</p>
+            {messages.map((msg, index) => (
+              <p key={index}>{msg}</p>
+            ))}
           </div>
           {onRetry && (
             <div className="mt-4">

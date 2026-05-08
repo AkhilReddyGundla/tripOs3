@@ -1,0 +1,9 @@
+{
+  "agentType": "food",
+  "capability": "findNearbyFood",
+  "context": {
+    "destination": "Hyderabad",
+    "currentLocation": "Salar Jung Museum",
+    "budget": 8000
+  }
+}

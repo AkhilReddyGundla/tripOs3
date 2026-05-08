@@ -1,0 +1,13 @@
+{
+  "agentId": "agent_zomato_01",
+  "provider": "Zomato",
+  "capability": "findNearbyFood",
+  "summary": "Found 3 highly-rated restaurants near Salar Jung Museum.",
+  "recommendations": ["Paradise Biryani", "Chutneys", "Bawarchi"],
+  "estimatedCost": 800,
+  "estimatedTime": "15 mins walk",
+  "confidence": 95,
+  "isMock": true,
+  "nextAction": "Reserve a table via Zomato",
+  "_meta": { "source": "mock_agent" }
+}

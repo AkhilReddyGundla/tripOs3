@@ -1,22 +1,28 @@
 import React from 'react';
 
 const MODES = [
-  { id: 'budget', title: 'Budget Explorer', icon: '💰', color: 'bg-green-100 hover:bg-green-200 border-green-300 text-green-800' },
-  { id: 'family', title: 'Family Safe Trip', icon: '👨‍👩‍👧‍👦', color: 'bg-orange-100 hover:bg-orange-200 border-orange-300 text-orange-800' },
-  { id: 'rain', title: 'Rain-Proof Plan', icon: '☔', color: 'bg-blue-100 hover:bg-blue-200 border-blue-300 text-blue-800' },
-  { id: 'foodie', title: 'Foodie Trail', icon: '🍜', color: 'bg-red-100 hover:bg-red-200 border-red-300 text-red-800' },
-  { id: 'senior', title: 'Senior Friendly', icon: '🧓', color: 'bg-teal-100 hover:bg-teal-200 border-teal-300 text-teal-800' },
-  { id: 'couple', title: 'Couple Experience', icon: '💑', color: 'bg-pink-100 hover:bg-pink-200 border-pink-300 text-pink-800' },
-  { id: 'workation', title: 'Workation Mode', icon: '💻', color: 'bg-indigo-100 hover:bg-indigo-200 border-indigo-300 text-indigo-800' },
-  { id: 'hidden', title: 'Hidden Gems', icon: '💎', color: 'bg-purple-100 hover:bg-purple-200 border-purple-300 text-purple-800' }
+  { id: 'budget', title: 'Budget Explorer', icon: '💰', desc: 'Optimize for savings', color: 'teal' },
+  { id: 'family', title: 'Family Safe Trip', icon: '👨‍👩‍👧‍👦', desc: 'Safe & fun for all', color: 'orange' },
+  { id: 'rain', title: 'Rain-Proof Plan', icon: '☔', desc: 'Stay dry & happy', color: 'blue' },
+  { id: 'foodie', title: 'Foodie Trail', icon: '🍜', desc: 'Best local flavors', color: 'red' },
+  { id: 'senior', title: 'Senior Friendly', icon: '🧓', desc: 'Comfort & accessibility', color: 'cyan' },
+  { id: 'couple', title: 'Couple Experience', icon: '💑', desc: 'Romantic & unique', color: 'pink' },
+  { id: 'workation', title: 'Workation Mode', icon: '💻', desc: 'Work-life balance', color: 'indigo' },
+  { id: 'hidden', title: 'Hidden Gems', icon: '💎', desc: 'Off the beaten path', color: 'purple' }
 ];
 
 export default function ExperienceModeCards({ selectedMode, onSelectMode }) {
   return (
-    <section className="my-8" aria-labelledby="experience-modes-title">
-      <h2 id="experience-modes-title" className="text-2xl font-bold text-gray-800 mb-4">
-        Choose an Experience Mode
-      </h2>
+    <section className="my-12 animate-fade-in" aria-labelledby="experience-modes-title">
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h2 id="experience-modes-title" className="text-2xl font-bold text-gray-800">
+            Choose Your Vibe
+          </h2>
+          <p className="text-xs text-gray-400 font-bold uppercase tracking-widest mt-1">Select an engine personality</p>
+        </div>
+      </div>
+      
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {MODES.map((mode) => {
           const isSelected = selectedMode === mode.id;
@@ -27,21 +33,28 @@ export default function ExperienceModeCards({ selectedMode, onSelectMode }) {
               onClick={() => onSelectMode(mode.id)}
               aria-pressed={isSelected}
               className={`
-                relative flex flex-col items-center justify-center p-4 rounded-2xl border-2 transition-all duration-200
-                focus:outline-none focus:ring-4 focus:ring-sky-400 focus:border-sky-400
-                ${mode.color}
-                ${isSelected ? 'ring-4 ring-offset-2 ring-travel-teal border-transparent shadow-md transform scale-105' : 'shadow-sm opacity-90'}
+                relative group flex flex-col items-start p-5 rounded-[2rem] border transition-all duration-300
+                ${isSelected 
+                  ? 'bg-white premium-shadow border-travel-teal ring-1 ring-travel-teal/20 scale-105 z-10' 
+                  : 'bg-white/50 border-gray-100 hover:border-gray-200 hover:bg-white'}
               `}
             >
+              <div className={`
+                w-12 h-12 rounded-2xl flex items-center justify-center text-2xl mb-4 transition-transform group-hover:scale-110
+                ${isSelected ? 'bg-travel-teal text-white' : 'bg-gray-100 text-gray-400'}
+              `}>
+                {mode.icon}
+              </div>
+              <span className={`font-bold text-sm ${isSelected ? 'text-travel-teal' : 'text-gray-700'}`}>{mode.title}</span>
+              <p className="text-[10px] text-gray-400 mt-1 text-left font-medium">{mode.desc}</p>
+              
               {isSelected && (
-                <div className="absolute top-2 right-2 bg-travel-teal text-white rounded-full p-0.5">
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" />
+                <div className="absolute top-4 right-4 text-travel-teal">
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                   </svg>
                 </div>
               )}
-              <span className="text-3xl mb-2" aria-hidden="true">{mode.icon}</span>
-              <span className="font-semibold text-center leading-tight">{mode.title}</span>
             </button>
           );
         })}

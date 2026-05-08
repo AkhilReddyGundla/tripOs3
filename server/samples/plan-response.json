@@ -1,0 +1,45 @@
+{
+  "tripSummary": {
+    "destination": "Hyderabad",
+    "days": 2,
+    "budget": 8000,
+    "totalEstimatedCost": 4500,
+    "planningStrategy": "Gemini AI Engine",
+    "experienceMode": "Rain-Proof Plan"
+  },
+  "scores": {
+    "preferenceMatch": 95,
+    "budgetFit": 100,
+    "travelEfficiency": 85,
+    "constraintSatisfaction": 100,
+    "weatherSafety": 100,
+    "accessibilityFit": 90,
+    "serviceReadiness": 95
+  },
+  "days": [
+    {
+      "day": 1,
+      "theme": "Historic Indoors",
+      "summary": "Exploring the rich history of Hyderabad while staying dry.",
+      "items": [
+        {
+          "id": "place_1",
+          "time": "10:00",
+          "placeName": "Salar Jung Museum",
+          "category": "history",
+          "reason": "One of the largest museums in India, perfect for rain mode.",
+          "estimatedCost": 200,
+          "estimatedTravelTimeFromPrevious": "0 mins",
+          "estimatedDuration": "3 hours",
+          "mapSearchUrl": "https://maps.google.com/?q=Salar+Jung+Museum"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "isGeminiGenerated": true,
+    "isGooglePlacesUsed": true,
+    "source": "gemini",
+    "placeSource": "google_places"
+  }
+}

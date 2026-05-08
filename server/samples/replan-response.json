@@ -1,0 +1,12 @@
+{
+  "updatedItinerary": {
+    "tripSummary": { "destination": "Hyderabad" },
+    "days": []
+  },
+  "changeSummary": [
+    { "change": "Swapped Outdoor Park for Museum", "reason": "It started raining", "impact": "High" }
+  ],
+  "removedPlaces": [],
+  "addedPlaces": [],
+  "preservedPlaces": []
+}
