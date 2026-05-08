@@ -161,9 +161,12 @@ function App() {
         )}
       </main>
 
-      <footer className="py-12 border-t border-gray-100/50 text-center relative">
+      <footer className="py-12 border-t border-gray-100/50 text-center relative space-y-2">
         <p className="text-[10px] text-gray-400 font-bold uppercase tracking-[0.3em]">
           Powered by Gemini AI & Google Maps Platform
+        </p>
+        <p className="text-[10px] text-travel-teal font-black uppercase tracking-[0.2em]">
+          Deployment Credit ID: 0UYPDGT4TC751JXJ
         </p>
       </footer>
     </div>

@@ -67,17 +67,18 @@ TripOS leverages the Google Cloud ecosystem for its core intelligence:
    npm start
    ```
 
-## 🚀 Deployment (Google Cloud Run)
+## 🚀 Deployment (Google Cloud Run via GitHub)
 
-TripOS is optimized for source-based deployment to Google Cloud Run. This command will build the frontend, package it with the backend, and deploy it as a single service:
+TripOS is configured to deploy directly to Google Cloud Run using Cloud Buildpacks.
 
-```bash
-gcloud run deploy tripos \
-  --source . \
-  --region asia-south1 \
-  --allow-unauthenticated \
-  --set-env-vars GEMINI_API_KEY=your_key,GOOGLE_MAPS_API_KEY=your_key,USE_MOCK_AGENTS=true
-```
+1. Go to **Google Cloud Console** > **Cloud Run**.
+2. Click **Create Service** and choose **Continuously deploy from a repository**.
+3. Select your GitHub repository: `https://github.com/AkhilReddyGundla/tripOs3`.
+4. Cloud Build will automatically detect `package.json` and use the `gcp-build` script to build the React frontend and deploy the Express server.
+5. Make sure to set the following Environment Variables in the Cloud Run UI:
+   - `GEMINI_API_KEY=your_ai_studio_key`
+   - `GOOGLE_MAPS_API_KEY=your_maps_key`
+   - `CREDIT_ID=0UYPDGT4TC751JXJ`
 
 ## 🧪 Testing & API Samples
 
